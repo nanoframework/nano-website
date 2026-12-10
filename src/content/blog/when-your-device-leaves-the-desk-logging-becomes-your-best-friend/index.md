@@ -43,7 +43,7 @@ These are application decisions, not reasons to skip logging.
 
 ## A foundation, not the whole building
 
-Real observability may also need metrics like restart counts, free memory, connection health and business-level success rates, plus collection, retention and alerting. The logging packages don't deliver that whole operational stack, and they don't pretend to. Those are metris you can collect and send using the API.
+Real observability may also need metrics like restart counts, free memory, connection health and business-level success rates, plus collection, retention and alerting. The logging packages don't deliver that whole operational stack, and they don't pretend to. Those are metrics you can collect and send using the API.
 
 What you get is a consistent starting point. Compared with scattered debug lines and one-off serial messages, shared concepts make device behavior easier to describe and diagnostics easier to evolve. That's a big deal when a prototype becomes a product and somebody other than the original author has to figure out what went wrong.
 
