@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="350" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">One shape of API, many sensors</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="270" y="55" width="260" height="60" rx="10" fill="#0ea5e9"/>
+    <text x="400" y="80" fill="#fff" font-weight="bold" font-size="15">Your application</text>
+    <text x="400" y="100" fill="#fff">Vector3 (X, Y, Z)</text>
+    <g stroke="#475569" stroke-width="2">
+      <line x1="400" y1="115" x2="400" y2="140"/>
+      <line x1="85" y1="140" x2="715" y2="140"/>
+      <line x1="85" y1="140" x2="85" y2="165"/><line x1="245" y1="140" x2="245" y2="165"/>
+      <line x1="405" y1="140" x2="405" y2="165"/><line x1="565" y1="140" x2="565" y2="165"/>
+      <line x1="715" y1="140" x2="715" y2="165"/>
+    </g>
+    <rect x="15" y="165" width="140" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="85" y="190" fill="#0f172a" font-weight="bold">ADXL343/345/357</text><text x="85" y="212" fill="#334155">.Acceleration</text>
+    <rect x="175" y="165" width="140" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="245" y="190" fill="#0f172a" font-weight="bold">LIS3DH</text><text x="245" y="212" fill="#334155">.Acceleration</text>
+    <rect x="335" y="165" width="140" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="405" y="190" fill="#0f172a" font-weight="bold">LSM6DSL/LSM9DS1</text><text x="405" y="212" fill="#334155">.Acceleration</text>
+    <rect x="495" y="165" width="140" height="70" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+    <text x="565" y="190" fill="#0f172a" font-weight="bold">MPU/BMI270/QMI8658</text><text x="565" y="212" fill="#334155">.GetAccelerometer()</text>
+    <rect x="655" y="165" width="130" height="70" rx="8" fill="#fae8ff" stroke="#a21caf"/>
+    <text x="720" y="190" fill="#0f172a" font-weight="bold">BNO055</text><text x="720" y="212" fill="#334155">.Accelerometer</text>
+  </g>
+  <g font-size="13" fill="#334155" text-anchor="middle">
+    <text x="400" y="275">Everything returns a System.Numerics.Vector3 (g for most, m/s² by default for BNO055)</text>
+    <text x="400" y="300">Every driver: I2cDevice or SpiDevice in → configure range/rate → read → Dispose()</text>
+    <text x="400" y="325">Swapping a sensor = changing the constructor and one read call</text>
+  </g>
+</svg>
