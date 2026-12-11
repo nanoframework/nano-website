@@ -14,11 +14,13 @@ In this article, you'll learn how they work, which ones .NET nanoFramework suppo
 
 The article is built in three reading levels. Stop where you have what you need:
 
-- 🌶️ **[Level 1](#-level-1-what-is-an-accelerometer), the 2-minute version**: what an accelerometer is and what you can do with it.
-- 🌶️🌶️ **[Level 2](#-level-2-the-numbers-that-matter), the practical version**: the numbers that matter when choosing and configuring one.
-- 🌶️🌶️🌶️ **[Level 3](#-level-3-inside-the-chip), the deep dive**: what happens inside the chip, and the mistakes that bite in real projects.
+- 🌶️ **[Level 1](#level-1), the 2-minute version**: what an accelerometer is and what you can do with it.
+- 🌶️🌶️ **[Level 2](#level-2), the practical version**: the numbers that matter when choosing and configuring one.
+- 🌶️🌶️🌶️ **[Level 3](#level-3), the deep dive**: what happens inside the chip, and the mistakes that bite in real projects.
 
 Then we go to the [nanoFramework part](#the-accelerometers-supported-by-net-nanoframework): the supported sensors, code, calibration and swapping sensors.
+
+<a id="level-1"></a>
 
 ## 🌶️ Level 1: what is an accelerometer?
 
@@ -39,6 +41,8 @@ What can you do with it?
 | Monitor a machine's health | Vibration level and frequency |
 
 One more word you'll hear: **IMU** (Inertial Measurement Unit). It's a sensor that adds a **gyroscope** (rotation speed) and sometimes a **magnetometer** (compass) to the accelerometer. The more axes, the better you can track orientation: 3 axes (accelerometer only), 6 axes (plus gyroscope), 9 axes (plus magnetometer).
+
+<a id="level-2"></a>
 
 ## 🌶️🌶️ Level 2: the numbers that matter
 
@@ -71,6 +75,8 @@ A perfect sensor reads exactly 0 g, 0 g, 1 g when flat. A real one reads somethi
 ### Interface
 
 Almost all of them speak **I2C** (two wires, addresses, easy to share) or **SPI** (faster, one chip select per device). Some support both. The nanoFramework drivers use [`System.Device.I2c`](https://docs.nanoframework.net/api/System.Device.I2c.html) and [`System.Device.Spi`](https://docs.nanoframework.net/api/System.Device.Spi.html).
+
+<a id="level-3"></a>
 
 ## 🌶️🌶️🌶️ Level 3: inside the chip
 
@@ -133,11 +139,13 @@ Don't hesitate to check each README, they list wiring, units and options. And if
 
 Here is what you'll find on your desk, and how little wiring it takes. First the ADXL345 breakout board, then the ADXL345 wired to an ESP32 over SPI, and an MPU9250 breakout wired to an ESP32 over I2C:
 
-![The ADXL345 breakout board.](https://raw.githubusercontent.com/nanoframework/nanoFramework.IoT.Device/main/devices/Adxl345/sensor.jpg)
+![The ADXL345 breakout board.](./adxl345-sensor.jpg)
 
-![Wiring diagram of an ADXL345 connected to an ESP32 over SPI.](https://raw.githubusercontent.com/nanoframework/nanoFramework.IoT.Device/main/devices/Adxl345/ADXL345_circuit_bb.png)
+![Wiring diagram of an ADXL345 connected to an ESP32 over SPI.](./adxl345-wiring.png)
 
-![Wiring diagram of an MPU9250 breakout connected to an ESP32 over I2C.](https://raw.githubusercontent.com/nanoframework/nanoFramework.IoT.Device/main/devices/Mpu9250/Mpu9250_bb.png)
+![Wiring diagram of an MPU9250 breakout connected to an ESP32 over I2C.](./mpu9250-wiring.png)
+
+Images from [nanoFramework.IoT.Device](https://github.com/nanoframework/nanoFramework.IoT.Device), © .NET Foundation and contributors, [MIT license](/iot-device-images-license.txt).
 
 ## Using one: the basic recipe
 
@@ -209,12 +217,11 @@ After:
 ```csharp
 I2cConnectionSettings settings = new(1, Mpu6886AccelerometerGyroscope.DefaultI2cAddress);
 using Mpu6886AccelerometerGyroscope sensor = new(I2cDevice.Create(settings));
-sensor.AccelerometerScale = AccelerometerScale.Scale2G;
 
 Vector3 acc = sensor.GetAccelerometer();
 ```
 
-Same bus, same unit (g), same `Vector3`, same disposal. The rest of your application, the filtering, the tilt maths, the thresholds, doesn't change.
+Same bus, same unit (g), same `Vector3`, same disposal. The rest of your application, the filtering, the tilt maths, the thresholds, doesn't change. The ranges differ: the LSM6DSL example uses ±2 g, while the MPU6886 uses its default ±8 g. In the current MPU6886 driver, the conversion factor remains fixed at ±8 g even if the configured scale changes, so keep that default for correct readings.
 
 ### Make it truly a one-line change
 
@@ -247,7 +254,7 @@ public class Lis3DhReader : IAccelerometer
 
 Your application only knows `IAccelerometer`. Going from a prototype on a cheap breakout to the sensor soldered on the final board becomes a change in one line, where the reader is created. It also makes your logic easy to [unit test](/test-the-logic-then-test-the-device/) with a fake reader.
 
-A word of caution: units differ in a few places. Most drivers return **g**, but the **[BNO055](https://github.com/nanoframework/nanoFramework.IoT.Device/tree/main/devices/Bno055)** returns m/s² by default (switchable to mg through its `Units` property). The [ADXL343](https://github.com/nanoframework/nanoFramework.IoT.Device/tree/main/devices/Adxl343) sample prints raw values. Always check the README of the driver and convert once at the edge of your code.
+A word of caution: units differ in a few places. Most drivers return **g**, but the **[BNO055](https://github.com/nanoframework/nanoFramework.IoT.Device/tree/main/devices/Bno055)** returns m/s² by default (switchable to mg through its `Units` property). Despite its README saying g, the current [MPU9250 family](https://github.com/nanoframework/nanoFramework.IoT.Device/tree/main/devices/Mpu9250) implementation applies a 9.807 m/s² gravity factor to `GetAccelerometer()`; when `SampleRateDivider` is zero, divide by 9.807 to obtain g. Its implementation also divides the result by `1 + SampleRateDivider`, so verify scaling if changing that setting. The [ADXL343](https://github.com/nanoframework/nanoFramework.IoT.Device/tree/main/devices/Adxl343) sample prints raw values. Always check the driver documentation and implementation, and convert once at the edge of your code.
 
 ## Calibration and the other useful features
 
@@ -255,7 +262,7 @@ Aligned APIs don't mean identical features. Each driver exposes what its chip do
 
 ### Calibrating the offset
 
-**[MPU6886](https://github.com/nanoframework/nanoFramework.IoT.Device/tree/main/devices/Mpu6886) and [BMI270](https://github.com/nanoframework/nanoFramework.IoT.Device/tree/main/devices/Bmi270)**: `Calibrate(iterations)` averages many readings while the board stays still and flat, and writes the offsets into the chip registers. The values are applied automatically afterwards.
+**[MPU6886](https://github.com/nanoframework/nanoFramework.IoT.Device/tree/main/devices/Mpu6886) and [BMI270](https://github.com/nanoframework/nanoFramework.IoT.Device/tree/main/devices/Bmi270)**: `Calibrate(iterations)` averages gyroscope readings while the board stays still and flat, and writes gyroscope offsets into the chip registers. The values are applied automatically afterwards; this does not calibrate accelerometer bias.
 
 ```csharp
 Debug.WriteLine("Keep the sensor still...");
@@ -263,7 +270,14 @@ var offset = imu.Calibrate(1000);
 Debug.WriteLine($"Offsets X:{offset.X} Y:{offset.Y} Z:{offset.Z}");
 ```
 
-⚠ The offset registers are cleared on reboot. Persist the returned offsets (a file, for example), and restore them with `SetGyroscopeOffset` if you don't want to recalibrate every time.
+⚠ The offset registers are cleared on reboot. Persist the returned offsets (a file, for example), and restore them after initialization if you don't want to recalibrate every time:
+
+```csharp
+// savedOffset is the Vector3 previously returned by Calibrate.
+mpu6886.GyroscopeOffset = savedOffset;
+// Or, for a BMI270:
+bmi270.SetGyroscopeOffset(savedOffset);
+```
 
 **[MPU9250](https://github.com/nanoframework/nanoFramework.IoT.Device/tree/main/devices/Mpu9250) family**: `CalibrateGyroscopeAccelerometer()` calibrates both at once and exposes `AccelerometerBias` and `GyroscopeBias`. The magnetometer has its own `CalibrateMagnetometer()` where you move the sensor in all directions. It also has a **self-test** (`RunGyroscopeAccelerometerSelfTest()`) to check the chip is healthy.
 
@@ -314,12 +328,9 @@ Vector3 offset = sum / samples - new Vector3(0, 0, 1);
 
 ### Changing range and rate
 
-Every driver lets you pick the range, and most the data rate:
+Drivers expose range and data-rate options, but verify the conversion for your driver. For example, use the MPU6886's default ±8 g as explained above; the other examples configure the BMI270 and QMI8658:
 
 ```csharp
-// MPU6886
-ag.AccelerometerScale = AccelerometerScale.Scale2G;
-
 // BMI270
 imu.AccelerometerOdr = AccelerometerOutputDataRate.Odr50Hz;
 

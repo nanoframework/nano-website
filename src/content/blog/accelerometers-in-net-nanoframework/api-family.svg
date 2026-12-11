@@ -13,7 +13,7 @@
       <line x1="715" y1="140" x2="715" y2="165"/>
     </g>
     <rect x="15" y="165" width="140" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
-    <text x="85" y="190" fill="#0f172a" font-weight="bold">ADXL343/345/357</text><text x="85" y="212" fill="#334155">.Acceleration</text>
+    <text x="85" y="190" fill="#0f172a" font-weight="bold">ADXL345/357</text><text x="85" y="212" fill="#334155">.Acceleration</text>
     <rect x="175" y="165" width="140" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
     <text x="245" y="190" fill="#0f172a" font-weight="bold">LIS3DH</text><text x="245" y="212" fill="#334155">.Acceleration</text>
     <rect x="335" y="165" width="140" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
@@ -24,7 +24,7 @@
     <text x="720" y="190" fill="#0f172a" font-weight="bold">BNO055</text><text x="720" y="212" fill="#334155">.Accelerometer</text>
   </g>
   <g font-size="13" fill="#334155" text-anchor="middle">
-    <text x="400" y="275">Everything returns a System.Numerics.Vector3 (g for most, m/s² by default for BNO055)</text>
+    <text x="400" y="275">Vector3 readings: check units and scaling for each driver</text>
     <text x="400" y="300">Every driver: I2cDevice or SpiDevice in → configure range/rate → read → Dispose()</text>
     <text x="400" y="325">Swapping a sensor = changing the constructor and one read call</text>
   </g>
