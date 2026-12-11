@@ -143,9 +143,7 @@ Here is what you'll find on your desk, and how little wiring it takes. First the
 
 ![Wiring diagram of an ADXL345 connected to an ESP32 over SPI.](./adxl345-wiring.png)
 
-![Wiring diagram of an MPU9250 breakout connected to an ESP32 over I2C.](./mpu9250-wiring.png)
-
-Images from [nanoFramework.IoT.Device](https://github.com/nanoframework/nanoFramework.IoT.Device), © .NET Foundation and contributors, [MIT license](/iot-device-images-license.txt).
+![Wiring diagram of an MPU9250 breakout connected to an ESP32 over I2C.](./mpu9250-wiring.png).
 
 ## Using one: the basic recipe
 
