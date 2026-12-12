@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="340" fill="#f8fafc"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#475569"/></marker></defs>
+  <text x="400" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">A small rate bias becomes angle drift</text>
+  <path d="M95 260 H740 M95 260 V70" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M95 260 H700" fill="none" stroke="#0ea5e9" stroke-width="4"/>
+  <path d="M95 260 L700 120" fill="none" stroke="#dc2626" stroke-width="4"/>
+  <text x="115" y="80" fill="#475569" font-size="14">estimated angle</text>
+  <text x="715" y="285" fill="#475569" font-size="14">time →</text>
+  <text x="450" y="238" fill="#0369a1" font-size="15">ideal: no rotation</text>
+  <text x="440" y="145" fill="#b91c1c" font-size="15">+0.5°/s bias → +30° after 60 s</text>
+  <text x="400" y="315" text-anchor="middle" font-size="14" fill="#475569">Illustrative constant bias; real sensors also have noise and temperature-dependent errors.</text>
+</svg>

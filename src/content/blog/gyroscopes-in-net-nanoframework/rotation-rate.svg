@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="340" fill="#f8fafc"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#d97706"/></marker></defs>
+  <text x="400" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Angular rate is not the same as angle</text>
+  <g transform="translate(180 155)">
+    <rect x="-70" y="-42" width="140" height="84" rx="8" fill="#0ea5e9" stroke="#0369a1" stroke-width="3"/>
+    <circle r="7" fill="#fff"/>
+    <text y="8" x="14" font-size="16" fill="#fff">+Z out of page</text>
+    <path d="M48 -86 A98 98 0 0 0 -85 30" fill="none" stroke="#d97706" stroke-width="5" marker-end="url(#arrow)"/>
+  </g>
+  <text x="180" y="285" text-anchor="middle" font-size="15" fill="#334155">Positive rotation around +Z</text>
+  <g transform="translate(575 155)">
+    <rect x="-70" y="-42" width="140" height="84" rx="8" fill="#0ea5e9" stroke="#0369a1" stroke-width="3" transform="rotate(-45)"/>
+    <circle r="7" fill="#fff"/>
+  </g>
+  <text x="575" y="105" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">90°/s × 0.5 s = 45°</text>
+  <text x="575" y="265" text-anchor="middle" font-size="15" fill="#334155">Stop turning → rate returns near zero</text>
+  <text x="400" y="320" text-anchor="middle" font-size="14" fill="#475569">Signs follow the sensor's axis convention; check the datasheet and mounting.</text>
+</svg>

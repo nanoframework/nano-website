@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="360" fill="#f8fafc"/>
+  <defs>
+    <marker id="n" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#dc2626"/></marker>
+    <marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#0369a1"/></marker>
+  </defs>
+  <text x="400" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">A level compass: field in the sensor's frame</text>
+  <text x="200" y="70" text-anchor="middle" font-size="16" fill="#334155">Facing magnetic north</text>
+  <rect x="140" y="135" width="120" height="110" rx="8" fill="#dbeafe" stroke="#0369a1" stroke-width="2"/>
+  <path d="M200 205 V95" stroke="#0369a1" stroke-width="4" marker-end="url(#b)"/>
+  <path d="M220 210 H275" stroke="#0369a1" stroke-width="3" marker-end="url(#b)"/>
+  <path d="M170 220 V105" stroke="#dc2626" stroke-width="4" marker-end="url(#n)"/>
+  <text x="205" y="100" fill="#0369a1" font-size="14">+X forward</text>
+  <text x="265" y="230" fill="#0369a1" font-size="14">+Y right</text>
+  <text x="95" y="105" fill="#dc2626" font-size="14">magnetic N</text>
+  <text x="200" y="290" text-anchor="middle" fill="#0f172a" font-size="15">X positive, Y ≈ 0 → 0°</text>
+  <text x="600" y="70" text-anchor="middle" font-size="16" fill="#334155">Facing magnetic east</text>
+  <rect x="540" y="135" width="120" height="110" rx="8" fill="#dbeafe" stroke="#0369a1" stroke-width="2"/>
+  <path d="M600 205 V95" stroke="#0369a1" stroke-width="4" marker-end="url(#b)"/>
+  <path d="M620 210 H675" stroke="#0369a1" stroke-width="3" marker-end="url(#b)"/>
+  <path d="M630 170 H500" stroke="#dc2626" stroke-width="4" marker-end="url(#n)"/>
+  <text x="605" y="100" fill="#0369a1" font-size="14">+X forward</text>
+  <text x="665" y="230" fill="#0369a1" font-size="14">+Y right</text>
+  <text x="462" y="155" fill="#dc2626" font-size="14">magnetic N</text>
+  <text x="600" y="290" text-anchor="middle" fill="#0f172a" font-size="15">X ≈ 0, Y negative → 90°</text>
+  <text x="400" y="330" text-anchor="middle" fill="#475569" font-size="14">Illustration assumes X forward, Y right, level mounting and a corrected field.</text>
+</svg>

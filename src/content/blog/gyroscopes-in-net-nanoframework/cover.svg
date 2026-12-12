@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#fbbf24"/></marker>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g transform="translate(935 315)">
+    <circle r="135" fill="none" stroke="#bae6fd" stroke-width="4"/>
+    <ellipse rx="190" ry="62" transform="rotate(-25)" fill="none" stroke="#38bdf8" stroke-width="5"/>
+    <rect x="-68" y="-35" width="136" height="70" rx="8" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="3"/>
+    <path d="M-145 -105 A180 180 0 0 1 125 -125" fill="none" stroke="#fbbf24" stroke-width="8" marker-end="url(#arrow)"/>
+  </g>
+  <text x="70" y="270" font-size="70" font-weight="bold" fill="#fff">Gyroscopes</text>
+  <text x="70" y="350" font-size="70" font-weight="bold" fill="#fff">in C#</text>
+  <text x="70" y="430" font-size="30" fill="#bae6fd">From rotation to .NET nanoFramework</text>
+</svg>

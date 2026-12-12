@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="330" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Calibration: what a rotation can reveal</text>
+  <g stroke="#94a3b8" stroke-width="2">
+    <path d="M40 170 H270 M155 65 V275"/>
+    <path d="M285 170 H515 M400 65 V275"/>
+    <path d="M530 170 H760 M645 65 V275"/>
+  </g>
+  <circle cx="155" cy="170" r="70" fill="none" stroke="#0ea5e9" stroke-width="4"/>
+  <circle cx="430" cy="145" r="70" fill="none" stroke="#f59e0b" stroke-width="4"/>
+  <ellipse cx="675" cy="145" rx="85" ry="48" transform="rotate(-25 675 145)" fill="none" stroke="#dc2626" stroke-width="4"/>
+  <circle cx="155" cy="170" r="4" fill="#0f172a"/>
+  <circle cx="430" cy="145" r="4" fill="#0f172a"/>
+  <circle cx="675" cy="145" r="4" fill="#0f172a"/>
+  <text x="155" y="300" text-anchor="middle" font-size="14" fill="#334155">Ideal: centred circle</text>
+  <text x="400" y="300" text-anchor="middle" font-size="14" fill="#334155">Hard iron: offset</text>
+  <text x="645" y="300" text-anchor="middle" font-size="14" fill="#334155">Soft iron: distortion + offset</text>
+  <text x="400" y="55" text-anchor="middle" font-size="13" fill="#475569">Illustrative X–Y slices; full calibration requires coverage in three dimensions.</text>
+</svg>
