@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="800" height="300" fill="#f8fafc"/>
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Range vs. resolution: the same 16 bits, different steps</text>
+  <g font-size="14" fill="#0f172a">
+    <text x="40" y="85">±2 g</text>
+    <rect x="110" y="62" width="640" height="30" fill="#bae6fd" stroke="#0369a1"/>
+    <text x="430" y="82" text-anchor="middle">fine steps (≈ 0.06 mg per LSB) → great for tilt, vibration at rest</text>
+    <text x="40" y="145">±8 g</text>
+    <rect x="110" y="122" width="640" height="30" fill="#bae6fd" stroke="#0369a1"/>
+    <rect x="110" y="122" width="160" height="30" fill="#38bdf8"/>
+    <text x="430" y="142" text-anchor="middle">4× coarser, 4× more headroom</text>
+    <text x="40" y="205">±16 g</text>
+    <rect x="110" y="182" width="640" height="30" fill="#bae6fd" stroke="#0369a1"/>
+    <rect x="110" y="182" width="80" height="30" fill="#38bdf8"/>
+    <text x="430" y="202" text-anchor="middle">8× coarser, handles shocks and impacts</text>
+  </g>
+  <text x="400" y="260" text-anchor="middle" font-size="14" fill="#334155">Too small a range → clipping (saturation). Too large → lost precision. Pick the smallest range that never clips.</text>
+</svg>
