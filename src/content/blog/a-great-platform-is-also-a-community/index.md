@@ -22,6 +22,16 @@ That separation is smart. "My board won't connect" might be a configuration prob
 
 A private workaround solves your problem. A public improvement solves it for everyone, for good. 🙌
 
+## The overlooked superpower: a gigantic test rig
+
+An engaged community brings a superpower that's easy to overlook: a gigantic, distributed test rig. As new libraries and firmware packages get adopted, they encounter boards, peripherals, configurations and workloads that no single team could reproduce on its own. That's another layer of scrutiny on top of the [tests and hardware checks](/test-the-logic-then-test-the-device/) already run during development and in the pipelines.
+
+We've seen it more than once: just hours after a release, someone reports on Discord that an update broke something on their particular board and configuration. That concrete feedback helps maintainers reproduce the regression, fix it and publish a corrected version quickly. A responsive community turns one person's discovery into an improvement everyone can use.
+
+That matters to hobbyists and professional users alike. It can save Alice an evening debugging his garage door opener, and save Bob a wave of support tickets for the same underlying issue. Different projects, shared benefit.
+
+Real-world feedback doesn't replace pre-release testing or your own product validation, and nobody should rely on someone else finding every bug. But the variety of hardware and use cases, combined with people willing to report what they find, extends the project's testing reach far beyond the lab. That's a powerful reason to value a community, not just count its members.
+
 ## Contributing isn't only about code
 
 A contribution can be a runtime fix. It can also be a clearer wiring explanation, a smaller reproduction, a corrected sample or a test for a condition nobody handled. All of that counts.
@@ -32,7 +42,7 @@ Look at how this connects to the rest of this series. A conversation reveals a p
 
 ## When the project has a deadline
 
-A helpful community is wonderful, but a product schedule sometimes needs a firmer commitment. The [professional support page](https://docs.nanoframework.net/content/support/professional-support.html) describes official support provided by core team members and lists companies offering engineering services and support.
+A helpful community is wonderful, but a product schedule sometimes needs a firmer commitment. The [professional support page](https://nanoframework.net/partner-program/) describes official support provided by core team members and lists companies offering engineering services and support.
 
 That gives commercial teams an option beyond volunteer availability. Agree on scope, priorities and response expectations with whoever you choose, though. A web page isn't a service-level agreement. 😉
 
