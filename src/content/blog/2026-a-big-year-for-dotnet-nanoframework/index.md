@@ -15,7 +15,7 @@ New boards, better tools, more ways to connect things, and a lot of work on what
 
 So, as of December 23, here's a look at what happened across .NET nanoFramework in 2026. This isn't every pull request. We'd be here until next year. More than 1,000 PRs excluding obvious bumps have been merged, with 33 different author accounts in the public repositories. We'll come back to the people (and bots) behind those numbers.
 
-One distinction before we start: **v1 is the current stable generation; v2 is still in preview**. The first part covers work on the v1 side and shared tools. The second looks at the v2 work happening primarily in `develop` branch across repos.
+One distinction before we start: most of this year's updates are for the current platform and its shared tools. We'll keep the details of what's coming next under wraps for now, but there are a few hints along the way. Keep in mind that there has been **tons of work** work done for the coming v2!
 
 ## Raspberry Pi Pico joined the family
 
@@ -55,11 +55,11 @@ One of the biggest developer-experience changes this year was [cross-platform de
 
 Getting there meant building a bridge between VS Code's Debug Adapter Protocol and nanoFramework's Wire Protocol. We wrote about [what it took](/what-it-took-to-implement-vs-code-debugging-for-net-nanoframework/) if you enjoy the details behind the button you click.
 
-The extension also gained [support for nanoFramework tests](https://github.com/nanoframework/nf-VSCodeExtension/pull/444), alongside improvements to deployment, device detection and project handling. And it now helps you work with both stable v1 projects and preview v2 projects. The underlying versions are different; the aim is to make choosing and switching between them less painful.
+The extension also gained [support for nanoFramework tests](https://github.com/nanoframework/nf-VSCodeExtension/pull/444), alongside improvements to deployment, device detection and project handling. It can run and debug projects targeting both v1 and v2, keeping those workflows together in one familiar place.
 
 For a broader look at editors, libraries and the tools around them, we also wrote about [making embedded development more approachable](/embedded-development-shouldn-t-mean-starting-from-scratch/).
 
-On the v1 side, we also added a [POSIX nanoCLR for macOS and Linux](https://github.com/nanoframework/nf-interpreter/pull/3313), making it possible to run unit tests on a virtual device without a physical board. Virtual and real-device tests answer different questions; [both have a place](/test-the-logic-then-test-the-device/). We'll come back to further virtual-device work for v2 below.
+On the v1 side, we also added a [POSIX nanoCLR for macOS and Linux](https://github.com/nanoframework/nf-interpreter/pull/3313), making it possible to run unit tests on a virtual device without a physical board. Virtual and real-device tests answer different questions; [both have a place](/test-the-logic-then-test-the-device/).
 
 We also added a [.NET nanoFramework agent for GitHub Copilot](https://github.com/nanoframework/nf-VSCodeExtension/pull/584). It gives the assistant platform-specific guidance, including the rather important idea that a desktop .NET API isn't automatically available on a microcontroller. You still need to review, build and test the result. Your board remains unimpressed by confident-looking code that doesn't work. 😉
 
@@ -69,9 +69,7 @@ VS Code wasn't the only editor getting attention. On the **v1 side**, the Visual
 
 The shared debugger library got some attention as well. Improvements to [serial device discovery](https://github.com/nanoframework/nf-debugger/pull/405) addressed detection stalls and rescans, while a [debugger fix for indexer arguments](https://github.com/nanoframework/nf-debugger/pull/397) helped make inspecting values behave as expected. These aren't the flashiest changes, perhaps, but finding the board you've just plugged in is a pretty good start to a debugging session.
 
-For **v2, still in preview**, the Visual Studio 2022/2026 extension's [Device Explorer was rebuilt](https://github.com/nanoframework/nf-Visual-Studio-extension/pull/966), and the [Wi-Fi configuration editor](https://github.com/nanoframework/nf-Visual-Studio-extension/pull/969) gained support for multiple profiles. There is also work on deployment compatibility checks, so the tools can help catch mismatches between an application and the device before deployment.
-
-And because generics aren't much fun if you can't inspect them, the v2 debugger gained [support for generic types and methods](https://github.com/nanoframework/nf-debugger/pull/421), with [better views for generics and enums](https://github.com/nanoframework/nf-Visual-Studio-extension/pull/991). Network debugging is coming along too; we'll get back to that below. A lot of work across the editor, debugger and firmware, all to make that moment at a breakpoint a little more useful.
+The next generation is also getting attention across the development tools. There's more to share when the time is right.
 
 ## More ways for devices to talk
 
@@ -117,7 +115,7 @@ The [IoT Device repository](https://github.com/nanoframework/nanoFramework.IoT.D
 
 ### Power, current and GPIO
 
-- **[AXP2101](https://github.com/nanoframework/nanoFramework.IoT.Device/pull/1492)** and **[M5PM1](https://github.com/nanoframework/nanoFramework.IoT.Device/pull/1629)** power management, with GPIO control on M5PM1; the AXP2101 binding was also [migrated to preview v2](https://github.com/nanoframework/nanoFramework.IoT.Device/pull/1513).
+- **[AXP2101](https://github.com/nanoframework/nanoFramework.IoT.Device/pull/1492)** and **[M5PM1](https://github.com/nanoframework/nanoFramework.IoT.Device/pull/1629)** power management, with GPIO control on M5PM1.
 - **[AW9523X](https://github.com/nanoframework/nanoFramework.IoT.Device/pull/1591)** GPIO and LED controller, and **[INA236](https://github.com/nanoframework/nanoFramework.IoT.Device/pull/1712)** current and power monitor.
 - The existing **[BQ2579x](https://github.com/nanoframework/nanoFramework.IoT.Device/pull/1731)** binding received fixes to several property setters.
 
@@ -160,39 +158,13 @@ The [samples](https://github.com/nanoframework/Samples) grew too. There are new 
 
 We also made the secure client sample more helpful when a connection fails, with [additional TLS and certificate error details](https://github.com/nanoframework/Samples/pull/483). Because “it didn't connect” is technically useful information, but a little more detail can save a lot of head-scratching.
 
-And for those exploring **v2**, the documentation was updated to explain the [new assembly format and compatibility checks](https://github.com/nanoframework/nanoframework.github.io/pull/225), with corresponding guide and troubleshooting changes. Thanks to everyone who writes, tests and updates these explanations and examples. A good sample is often the difference between “where do I start?” and “oh, I can build this.”
+Thanks to everyone who writes, tests and updates these explanations and examples. A good sample is often the difference between “where do I start?” and “oh, I can build this.”
 
 And there are many more documentation updates coming, still this year or very early 2027.
 
-## Meanwhile, in v2: generics and a lot more
+## A glimpse of what's next
 
-Now for the `develop` branch. **The following work is for the upcoming v2 generation, and should be here very soon early 2027!**
-
-Generics are the feature many of you have been waiting for. The [preview was introduced in 2025](/hello-here-generics-are-here-for-nanoframework/), and throughout 2026 the team kept working through generic types, collections, interfaces, reflection, debugging and a great many edge cases. If `List<T>` looks simple from the outside, the runtime would like a word. IT's much more complex than you can expect.
-
-This isn't just about recognizing a new bit of syntax. The interpreter, metadata processor, libraries and debugger all need to agree on what a generic type means. This year brought [new generic metadata](https://github.com/nanoframework/nf-interpreter/pull/3628), [reflection improvements](https://github.com/nanoframework/nf-interpreter/pull/3639), [better debugger views](https://github.com/nanoframework/nf-Visual-Studio-extension/pull/991) and plenty of tests. Thanks to José and everyone helping find the cases that only show up after you try something slightly unexpected.
-
-There's also groundwork for **async/await**: [runtime primitives](https://github.com/nanoframework/nf-interpreter/pull/3679) and matching [core-library primitives and tests](https://github.com/nanoframework/CoreLibrary/pull/330) have landed. That's groundwork, not a promise that the complete programming model is ready today.
-
-Just before our December 23 snapshot, a [native thread-pool dispatcher](https://github.com/nanoframework/nf-interpreter/pull/3692) and its [core-library counterpart](https://github.com/nanoframework/CoreLibrary/pull/337) landed as more of that groundwork. The dispatcher PR reported tests on the virtual nanoCLR, not on hardware, and the broader async/await stack still needs work.
-
-And the development experience is changing under the hood too. Work on the [nanoFramework SDK](https://github.com/nanoframework/nanoFramework.NET.Sdk/pull/3) and the [core library's move to SDK-style projects](https://github.com/nanoframework/CoreLibrary/pull/324) is preparing a more familiar project and build model for v2.
-
-Testing is moving forward with it. The preview [test framework](https://github.com/nanoframework/nanoFramework.TestFramework/pull/348) moved to SDK-style projects, with a separate test SDK and a reworked test adapter for Windows, Linux and macOS. Test discovery and filtering received attention too. Because when you're changing the runtime, having a good way to find out what you've broken is rather important. 😉
-
-If you want to experiment, the [generics preview guide](https://github.com/nanoframework/nf-interpreter/blob/main/README-GENERICS.md) is the place to start. You'll need matching preview firmware and libraries; stable v1 and preview v2 libraries shouldn't be mixed in the same project. It's a preview, so please test on your own hardware and tell us what you find.
-
-## v2: devices in the field and on the network
-
-There are some exciting pieces beyond generics.
-
-In December, [initial in-field update support](https://github.com/nanoframework/nf-interpreter/pull/3666) landed in `develop`, using MCUboot on selected STM32-based targets. The work includes separate firmware images, update and recovery flows, and confirmation or rollback mechanisms. It's an important step toward managing devices after they've left the workbench. It is also **partial and target-specific** today: ESP32 support isn't included in that implementation yet. [Sponsorship](https://github.com/sponsors/nanoframework) is needed for this!
-
-Another piece is [network debugging](https://github.com/nanoframework/nf-interpreter/pull/3605), with related [Visual Studio support](https://github.com/nanoframework/nf-Visual-Studio-extension/pull/972), for supported targets. Debugging and deploying without a cable can be useful when the device is inconveniently located. The current network channel is not encrypted, though, so use it only on a trusted network and check the implementation's platform limitations.
-
-The v2 virtual device also gained networking work for [Linux](https://github.com/nanoframework/nf-interpreter/pull/3567), [Windows](https://github.com/nanoframework/nf-interpreter/pull/3582) and [macOS](https://github.com/nanoframework/nf-interpreter/pull/3604). That opens more opportunities to exercise networked code without always reaching for a physical board. Real hardware still gets the final vote.
-
-Finally, the runtime's [idle behavior was reworked](https://github.com/nanoframework/nf-interpreter/pull/3658) to sleep until work or a timer needs attention rather than continually polling. Low-power behavior depends on the platform and configuration; ESP32 automatic light sleep, for example, is opt-in. For battery-powered projects, work like this can be just as interesting as a shiny new API.
+There's a lot happening behind the scenes on v2, the next generation of .NET nanoFramework. The purpose of this blog post is to focus on the current version, and the foundations for v2 are taking shape across the runtime and developer tools. Stay tuned: we'll have more to say soon!
 
 ## The people behind the pull requests and community work
 
