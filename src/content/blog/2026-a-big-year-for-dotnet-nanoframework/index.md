@@ -6,7 +6,6 @@ date: 2026-12-23
 tags: [community, engineering, hardware, tooling]
 cover: ./cover.png
 coverAlt: "A colorful workbench with microcontroller boards, sensors, screens and a laptop representing a year of connected-device projects."
-draft: true
 ---
 
 At the beginning of the year, we knew there was plenty to do. Looking back now, I'm not sure we realized quite how much would fit into twelve months.
